@@ -3,6 +3,7 @@ import axios from "../api/axios";
 import Modal from "react-modal";
 import { confirm } from "../components/ConfirmationModal";
 import { Check, X, Edit, Lock, Trash2 } from "lucide-react";
+import AdminIntegrations from "../components/AdminIntegrations";
 
 Modal.setAppElement("#root");
 
@@ -317,6 +318,8 @@ const Profil = ({ user, setIsAuthenticated }) => {
           )}
         </div>
       </div>
+
+      {user.role === "Administrator" && <AdminIntegrations />}
 
       <Modal
         isOpen={isPasswordModalOpen}

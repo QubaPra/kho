@@ -14,8 +14,8 @@ export default defineConfig({
   server: {
     port: 5173,
   },
-  // Uwaga: baza pozostaje dla hostingu na GitHub Pages. W przypadku użycia pliku lokalnie można zmienić na './'.
-  base: '/kapitula',
+  // Publiczna ścieżka aplikacji w WordPressie; zgodna z BrowserRouter w src/main.jsx.
+  base: '/kapitula/',
   build: {
     // Zmniejsza liczbę wyjściowych plików CSS (i ułatwia inline)
     cssCodeSplit: false,

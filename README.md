@@ -40,5 +40,35 @@ Projekt wykorzystuje następujące technologie:
 3. Uruchom aplikację:
    ```sh
    npm run dev
+## Build do motywu WordPress
+
+Aplikacja jest przygotowana pod adres `https://krowodrza.zhr.pl/kapitula/`.
+`npm run build` wczytuje `.env.production` z publicznym adresem backendu:
+`https://ekapitula.pythonanywhere.com/api/`. Plik ten można commitować — nie zawiera
+sekretów. Lokalne `npm run dev` zachowuje zapasowy adres `http://localhost:8000/api/`.
+Istniejące zmienne środowiska oraz `.env.production.local` mogą nadpisać ustawienia produkcyjne.
+
+```powershell
+cd E:\Documents\GitHub\KHO\frontend
+npm run build
+```
+
+Wynikiem jest `dist/index.html` z wbudowanym JavaScriptem, CSS i zasobami aplikacji.
+Podmień nim HTML zwracany przez dotychczasowy motyw WordPress. Nie trzeba kopiować
+plików `.env`, katalogu `src` ani `node_modules` na WordPress. Font Rubik jest
+pobierany z Google Fonts, a dane aplikacji z backendu PythonAnywhere.
+
+Motyw musi zwracać ten sam HTML dla `/kapitula/` oraz wszystkich ścieżek poniżej,
+np. `/kapitula/profil` i `/kapitula/logowanie`, także przy bezpośrednim wejściu
+lub odświeżeniu. To wymaganie istniejącego `BrowserRouter`; sam build nie dodaje
+reguł routingu do WordPressa. Motyw powinien zwracać surową zawartość HTML bez
+otaczających nagłówków, skryptów i stopki WordPressa. Po podmianie wyczyść cache
+strony/CDN, jeśli jest używany.
+
+Backend ma już dozwolony origin CORS `https://krowodrza.zhr.pl`. Jeśli domena strony
+jest inna (również z prefiksem `www`), trzeba dopuścić jej dokładny origin w Django.
+Adres callbacku OAuth pozostaje adresem backendu PythonAnywhere opisanym w instrukcji
+`backend/ADMIN_INTEGRATIONS.md` w repozytorium backendu.
+
 ## Autorzy
 Projekt został stworzony przez zespół z HKKrowodrza dla ZHR.
