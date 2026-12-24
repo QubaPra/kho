@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Sun, Moon, User, LogOut, UserPlus, LogIn } from "lucide-react";
+import { Sun, Moon, User, LogOut, UserPlus, LogIn, BookOpen } from "lucide-react";
 
 const Navbar = ({ setIsAuthenticated, isAuthenticated, user }) => {
   const [isDarkMode, setIsDarkMode] = useState(
@@ -54,6 +54,14 @@ const Navbar = ({ setIsAuthenticated, isAuthenticated, user }) => {
             </Link>
           </div>
           <div className="max-w-7xl mx-auto px-4 py-2 sm:flex  items-center space-x-6 text-center hidden">
+            <Link
+              to="/poradnik"
+              className={`sm:text-sm text-xs font-medium hover:text-blue-800 dark:hover:text-blue-600 ${
+                location.pathname === "/poradnik" ? "font-bold!" : ""
+              }`}
+            >
+              Poradnik
+            </Link>
             {isAuthenticated && canSeeTrialList && (
                 <Link
                   to="/proby"
@@ -77,6 +85,14 @@ const Navbar = ({ setIsAuthenticated, isAuthenticated, user }) => {
             
           </div>
           <div className="flex items-center space-x-2">
+            <Link to="/poradnik" className="sm:hidden">
+              <button
+                className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 p-1.5 rounded-lg"
+                title="Poradnik tworzenia prób"
+              >
+                <BookOpen />
+              </button>
+            </Link>
             <button
               className="bg-gray-800 dark:bg-gray-200 dark:text-gray-800 text-gray-100 sm:p-2 p-1.5 rounded-lg"
               onClick={toggleDarkMode}

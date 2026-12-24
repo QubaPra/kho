@@ -1,11 +1,12 @@
 import { useState, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
 import CategoryDropdown from "./CategoryDropdown";
 import MonthDropdown from "./MonthDropdown";
 import axios from "../api/axios";
 import resizeTextareas from "../utils/resizeTextareas";
 import { confirm } from "../components/ConfirmationModal";
 import { monthMap } from "../utils/formatters";
-import { ListTodo, Check, X, Edit, Trash2, Plus, CalendarDays, CircleCheck } from "lucide-react";
+import { ListTodo, Check, X, Edit, Trash2, Plus, CalendarDays, CircleCheck, BookOpen } from "lucide-react";
 import { getCategoryIcon } from "../utils/categoryIcons";
 
 const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
@@ -235,9 +236,22 @@ const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
 
   return (
     <div className="sm:mt-12 mt-8 print:mt-6">
-      <div className="flex items-center space-x-1.5 sm:text-xl text-lg mb-4">
-        <ListTodo/>
-        <span className="sm:text-xl text-lg font-medium">Zadania</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex items-center space-x-1.5 sm:text-xl text-lg">
+          <ListTodo/>
+          <span className="sm:text-xl text-lg font-medium">Zadania</span>
+        </div>
+        {!isView && (
+          <Link
+            to="/poradnik"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-1 text-blue-600 dark:text-blue-400 hover:underline sm:text-sm text-xs print:hidden"
+          >
+            <BookOpen className="size-4!" />
+            <span>Jak napisać dobre zadanie? → Poradnik</span>
+          </Link>
+        )}
       </div>
       <div className="space-y-4">
         {tasks.map((task, index) => {
@@ -326,7 +340,7 @@ const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
                       className="auto-resize-textarea border-gray-200 dark:border-gray-700 w-full"
                       value={editContent}
                       onChange={(e) => setEditContent(e.target.value)}
-                      placeholder="Treść zadania"
+                      placeholder="Opisz konkretne, mierzalne zadanie: co dokładnie zrobisz, w jakiej skali/częstotliwości i jaki będzie namacalny efekt..."
                       rows={1}
                     />
                   ) : (
@@ -335,7 +349,7 @@ const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
                       className={`auto-resize-textarea  w-full ${task.is_done ? "opacity-20 border-white/0 dark:border-gray-800/0" : "border-white dark:border-gray-800"}`}
                       value={task.content}
                       rows={1}
-                      placeholder="Treść zadania"
+                      placeholder="Opisz konkretne, mierzalne zadanie: co dokładnie zrobisz, w jakiej skali/częstotliwości i jaki będzie namacalny efekt..."
                       readOnly
                     />
                   )}

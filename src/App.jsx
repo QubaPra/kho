@@ -21,6 +21,7 @@ import { ConfirmationProvider } from "./components/ConfirmationModal";
 import VerifyAccount from "./pages/VerifyAccount";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import Guide from "./pages/Guide";
 import GlobalLoader from "./components/GlobalLoader";
 import ProtectedTrialRoute from "./components/ProtectedTrialRoute";
 
@@ -157,6 +158,7 @@ const App = () => {
                 <Route path="*" element={<Navigate to="/" />} />
               </>
             )}
+            <Route path="/poradnik" element={<Guide />} />
             <Route path="/weryfikacja/:id/:token" element={<VerifyAccount setIsAuthenticated={setIsAuthenticated} />} />
           </Routes>
         </div>

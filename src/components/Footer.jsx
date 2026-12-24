@@ -32,8 +32,8 @@ const Footer = () => {
             </p>
             <p>
               Przewodniczący KHR:{" "}
-              <a href="mailto:michal.mroz@zhr.pl" className=" underline">
-                michal.mroz@zhr.pl
+              <a href="mailto:andrzej.zarnowski@zhr.pl" className=" underline">
+                andrzej.zarnowski@zhr.pl
               </a>
             </p>
             <a
