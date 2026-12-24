@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import { Plus, Church, SmilePlus, GraduationCap, Drama, Dumbbell, Users, Mountain, Sprout, Trees, Flag, Trophy } from "lucide-react";
+import { Plus } from "lucide-react";
+import { getCategoryIcon } from "../utils/categoryIcons";
 
 function CategoryDropdown({
   selectedCategories,
@@ -10,7 +11,22 @@ function CategoryDropdown({
   const [dropUp, setDropUp] = useState(false);
   const dropdownRef = useRef(null);
 
+  const checkDropdownPosition = () => {
+    if (dropdownRef.current) {
+      const rect = dropdownRef.current.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      if (rect.bottom > viewportHeight / 1.8) {
+        setDropUp(true);
+      } else {
+        setDropUp(false);
+      }
+    }
+  };
+
   const toggleDropdown = () => {
+    if (!isOpen) {
+      checkDropdownPosition();
+    }
     setIsOpen(!isOpen);
   };
 
@@ -19,9 +35,16 @@ function CategoryDropdown({
     setIsOpen(false);
   };
 
-  const availableCategories = categories.filter(
-    (category) => !selectedCategories.includes(category.id)
-  );
+  const availableCategories = categories
+    .filter(
+      (category) =>
+        category.is_active !== false && !selectedCategories.includes(category.id)
+    )
+    .sort((a, b) => {
+      if (a.name === "Inne") return 1;
+      if (b.name === "Inne") return -1;
+      return a.id - b.id;
+    });
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -34,26 +57,6 @@ function CategoryDropdown({
       }
     };
 
-    const checkDropdownPosition = () => {
-      if (dropdownRef.current) {
-        const rect = dropdownRef.current.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-        const dropdownHeight = rect.height;
-
-        if (rect.bottom > viewportHeight && rect.top - dropdownHeight > 0) {
-          setDropUp(true);
-        } else if (rect.bottom > viewportHeight / 1.8) {
-          setDropUp(true);
-        } else {
-          setDropUp(false);
-        }
-      }
-    };
-
-    if (isOpen) {
-      checkDropdownPosition();
-    }
-
     document.addEventListener("mousedown", handleClickOutside);
     window.addEventListener("scroll", checkDropdownPosition);
     window.addEventListener("resize", checkDropdownPosition);
@@ -65,23 +68,9 @@ function CategoryDropdown({
     };
   }, [isOpen]);
 
-  const iconComponents = {
-    Church,
-    SmilePlus,
-    GraduationCap,
-    Drama,
-    Dumbbell,
-    Users,
-    Mountain,
-    Sprout,
-    Trees,
-    Flag,
-    Trophy
-  };
-
-  const getIconComponent = (iconName) => {
-    return iconComponents[iconName] || Trophy;
-  };
+  if (availableCategories.length === 0) {
+    return null;
+  }
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -90,7 +79,7 @@ function CategoryDropdown({
         onClick={toggleDropdown}
       >
         <Plus/>
-        {availableCategories.length > 11 && (
+        {selectedCategories.length === 0 && (
           <span className="ml-1 sm:text-sm text-xs">Dodaj kategorię</span>
         )}
       </button>
@@ -101,7 +90,7 @@ function CategoryDropdown({
           }`}
         >
           {availableCategories.map((category) => {
-            const IconComponent = getIconComponent(category.icon);
+            const IconComponent = getCategoryIcon(category.icon);
             return (
               <button
                 key={category.id}

@@ -17,6 +17,7 @@ module.exports = {
       'bg-lime-200',
       'bg-cyan-200',
       'bg-rose-300',
+      'bg-orange-200',
       'bg-slate-200',
       // Kolory tekstu kategorii
       'text-purple-900',
@@ -30,6 +31,7 @@ module.exports = {
       'text-lime-900',
       'text-cyan-700',
       'text-rose-800',
+      'text-orange-900',
       'text-slate-900',
       // Dark mode - tła
       'dark:bg-purple-800',
@@ -43,6 +45,7 @@ module.exports = {
       'dark:bg-lime-800',
       'dark:bg-cyan-600',
       'dark:bg-rose-700',
+      'dark:bg-orange-800',
       'dark:bg-slate-200',
       // Dark mode - teksty
       'dark:text-purple-200',
@@ -56,6 +59,7 @@ module.exports = {
       'dark:text-lime-200',
       'dark:text-cyan-100',
       'dark:text-rose-200',
+      'dark:text-orange-200',
       'dark:text-slate-900',
     ],
     theme: {

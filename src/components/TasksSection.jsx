@@ -5,7 +5,8 @@ import axios from "../api/axios";
 import resizeTextareas from "../utils/resizeTextareas";
 import { confirm } from "../components/ConfirmationModal";
 import { monthMap } from "../utils/formatters";
-import { ListTodo, Check, X, Edit, Trash2, Plus, CalendarDays, CircleCheck, Church, SmilePlus, GraduationCap, Drama, Dumbbell, Users, Mountain, Sprout, Trees, Flag, Trophy } from "lucide-react";
+import { ListTodo, Check, X, Edit, Trash2, Plus, CalendarDays, CircleCheck } from "lucide-react";
+import { getCategoryIcon } from "../utils/categoryIcons";
 
 const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
   const [editTaskId, setEditTaskId] = useState(null);
@@ -232,24 +233,6 @@ const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
   }
   };
 
-  const iconComponents = {
-    Church,
-    SmilePlus,
-    GraduationCap,
-    Drama,
-    Dumbbell,
-    Users,
-    Mountain,
-    Sprout,
-    Trees,
-    Flag,
-    Trophy
-  };
-
-  const getIconComponent = (iconName) => {
-    return iconComponents[iconName] || Trophy;
-  };
-
   return (
     <div className="sm:mt-12 mt-8 print:mt-6">
       <div className="flex items-center space-x-1.5 sm:text-xl text-lg mb-4">
@@ -360,7 +343,7 @@ const TasksSection = ({ trial, tasks, setTasks, setTrial, isView = false }) => {
                 <div className="flex justify-between items-center px-2">
                   <div className={`flex flex-wrap space-x-2 ${task.is_done ? "opacity-20" : ""}`}>
                     {taskCategories.map((category) => {
-                      const IconComponent = getIconComponent(category.icon);
+                      const IconComponent = getCategoryIcon(category.icon);
                       return editTaskId === task.id ? (
                         <button
                           key={category.id}
