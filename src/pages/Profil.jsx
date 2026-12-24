@@ -36,16 +36,7 @@ const Profil = ({ user, setIsAuthenticated }) => {
 
   const validate = () => {
     const newErrors = {};
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const nameRegex = /^[A-ZÀ-Ž][a-zà-ž]+(?:[-\s][A-ZÀ-Ž][a-zà-ž]+)+$/;
-
-    if (!email) {
-      newErrors.email = "Email jest wymagany";
-    } else if (!emailRegex.test(email)) {
-      newErrors.email = "Email jest nieprawidłowy";
-    } else if (email.length > 100) {
-      newErrors.email = "Email nie może być dłuższy niż 100 znaków";
-    }
 
     if (!name) {
       newErrors.name = "Imię i nazwisko są wymagane";
@@ -66,8 +57,8 @@ const Profil = ({ user, setIsAuthenticated }) => {
     }
     if (!newPassword) {
       newErrors.newPassword = "Nowe hasło jest wymagane";
-    } else if (newPassword.length < 4) {
-      newErrors.newPassword = "Hasło musi mieć minimum 4 znaki";
+    } else if (newPassword.length < 8) {
+      newErrors.newPassword = "Hasło musi mieć minimum 8 znaków";
     } else if (/\s/.test(newPassword)) {
       newErrors.newPassword = "Hasło nie może zawierać spacji";
     } else if (newPassword.length > 100) {
@@ -116,7 +107,6 @@ const Profil = ({ user, setIsAuthenticated }) => {
     if (validate()) {
       try {
         await axios.patch("/users/me/", {
-          login: email,
           full_name: name,
         });
         setIsEditing(false);
@@ -217,9 +207,14 @@ const Profil = ({ user, setIsAuthenticated }) => {
               autoComplete="username email"
               value={email}
               onChange={handleEmailChange}
-              disabled={!isEditing}
+              disabled
             />
             <div className="h-4">
+              {isEditing && (
+                <p className="text-gray-500 dark:text-gray-400 sm:text-xs text-[11px]">
+                  Adres email (login) nie może być zmieniany.
+                </p>
+              )}
               {errors.email && (
                 <p className="text-red-500 dark:text-red-600 sm:text-sm text-xs">
                   {errors.email}

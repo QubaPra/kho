@@ -77,8 +77,8 @@ const Register = ({ setIsAuthenticated }) => {
 
     if (!password) {
       newErrors.password = "Hasło jest wymagane";
-    } else if (password.length < 4) {
-      newErrors.password = "Hasło musi mieć minimum 4 znaki";
+    } else if (password.length < 8) {
+      newErrors.password = "Hasło musi mieć minimum 8 znaków";
     } else if (/\s/.test(password)) {
       newErrors.password = "Hasło nie może zawierać spacji";
     } else if (password.length > 100) {

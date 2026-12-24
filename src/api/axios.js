@@ -1,8 +1,14 @@
 import axios from "axios";
 import { startRequest, finishRequest } from "../utils/loadingStore";
 
+const baseURL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:8000/api/"
+    : "https://ekapitula.pythonanywhere.com/api/");
+
 const instance = axios.create({
-  baseURL: "https://ekapitula.pythonanywhere.com/api/", // "https://ekapitula.pythonanywhere.com/api/"
+  baseURL,
 });
 
 instance.interceptors.request.use(
