@@ -19,6 +19,8 @@ import Footer from "./components/Footer";
 import axios from "./api/axios";
 import { ConfirmationProvider } from "./components/ConfirmationModal";
 import VerifyAccount from "./pages/VerifyAccount";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import GlobalLoader from "./components/GlobalLoader";
 import ProtectedTrialRoute from "./components/ProtectedTrialRoute";
 
@@ -73,6 +75,8 @@ const App = () => {
                   path="/rejestracja"
                   element={<Register setIsAuthenticated={setIsAuthenticated} />}
                 />
+                <Route path="/reset-hasla" element={<ForgotPassword />} />
+                <Route path="/reset-hasla/:token" element={<ResetPassword />} />
                 <Route path="*" element={<Navigate to="/logowanie" />} />
               </>
             ) : (

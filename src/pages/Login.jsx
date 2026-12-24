@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "../api/axios";
 
 const Login = ({ setIsAuthenticated }) => {
@@ -142,6 +142,15 @@ const Login = ({ setIsAuthenticated }) => {
         >
           Zaloguj się
         </button>
+
+        <div className="mt-4 text-center">
+          <Link
+            to="/reset-hasla"
+            className="text-blue-600 dark:text-blue-400 hover:underline sm:text-sm text-xs"
+          >
+            Nie pamiętasz hasła?
+          </Link>
+        </div>
       </form>
     </div>
   );
