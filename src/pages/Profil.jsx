@@ -293,14 +293,16 @@ const Profil = ({ user, setIsAuthenticated }) => {
                 <Edit/>
                 <span>Edytuj dane</span>
               </button>
-              <button
-                type="button"
-                onClick={handlePasswordEditClick}
-                className="w-full  mt-2  justify-center space-x-2 button-orange"
-              >
-                <Lock/>
-                <span>Edytuj hasło</span>
-              </button>
+              {user.has_password !== false && (
+                <button
+                  type="button"
+                  onClick={handlePasswordEditClick}
+                  className="w-full  mt-2  justify-center space-x-2 button-orange"
+                >
+                  <Lock/>
+                  <span>Edytuj hasło</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleDeleteClick}

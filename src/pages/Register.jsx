@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Dodaj import
 import axios from "../api/axios";
 import { confirm } from "../components/ConfirmationModal";
+import GoogleSignInButton from "../components/GoogleSignInButton";
 
 const Register = ({ setIsAuthenticated }) => {
   // Dodaj argument
@@ -145,7 +146,14 @@ const Register = ({ setIsAuthenticated }) => {
 
   return (
     <div className="bg-white dark:bg-gray-900 rounded-lg shadow sm:p-6 p-4 mb-6 w-full flex flex-col items-center">
-      <h2 className="mb-12 mt-1">Zarejestruj się</h2>
+      <h2 className="mb-8 mt-1">Zarejestruj się</h2>
+
+      <GoogleSignInButton
+        setIsAuthenticated={setIsAuthenticated}
+        onError={(msg) => setErrors((prev) => ({ ...prev, form: msg }))}
+        mode="signup"
+      />
+
       <form className="sm:px-6 px-0 w-sm max-w-full" onSubmit={handleSubmit}>
         <div className="mb-4">
           <label className="block sm:text-sm text-xs font-medium text-gray-700 dark:text-gray-200">
