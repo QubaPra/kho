@@ -44,17 +44,15 @@ const ViewTrial = ({ user, id: propId }) => {
         setTrial(trialData);
         setTasks(formattedTasks);
         setComments(trialData.comments);
-
-        // Zapisz dane w localStorage
-        localStorage.setItem("trial", JSON.stringify(trialData));
-        localStorage.setItem("tasks", JSON.stringify(formattedTasks));
       } catch (error) {
         console.error("Błąd podczas pobierania danych próby:", error);
       }
     };
 
-    fetchTrialData();
-  }, []);
+    if (id) {
+      fetchTrialData();
+    }
+  }, [id]);
 
   const handleLeaveTrial = async () => {
     const result = await confirm({
@@ -68,9 +66,9 @@ const ViewTrial = ({ user, id: propId }) => {
         mentor_mail: "",
         mentor_name: "",
       });
-      navigate("/");
     } catch (error) {
       console.error("Błąd podczas porzucania próby:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -80,6 +78,7 @@ const ViewTrial = ({ user, id: propId }) => {
     } catch (error) {
       console.error("Błąd podczas wysyłania maila:", error);
     }
+    navigate("/");
   };
 
   const handleApproveTrialMentor = async () => {
@@ -96,12 +95,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: "zaakceptowana przez opiekuna",
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({ ...trial, status: "zaakceptowana przez opiekuna" })
-      );
     } catch (error) {
       console.error("Błąd podczas zatwierdzania próby:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -128,15 +124,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: "zaakceptowana przez kapitułę (do otwarcia)",
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({
-          ...trial,
-          status: "zaakceptowana przez kapitułę (do otwarcia)",
-        })
-      );
     } catch (error) {
       console.error("Błąd podczas zatwierdzania próby przez komisję:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -164,15 +154,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: "odrzucona przez kapitułę (do poprawy)",
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({
-          ...trial,
-          status: "odrzucona przez kapitułę (do poprawy)",
-        })
-      );
     } catch (error) {
       console.error("Błąd podczas odrzucania próby przez komisję:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -216,12 +200,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: newStatus,
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({ ...trial, status: newStatus })
-      );
     } catch (error) {
       console.error("Błąd podczas otwierania próby:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -248,15 +229,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: "zatwierdzona przez kapitułę (do zamknięcia)",
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({
-          ...trial,
-          status: "zatwierdzona przez kapitułę (do zamknięcia)",
-        })
-      );
     } catch (error) {
       console.error("Błąd podczas zatwierdzania próby przez komisję:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {
@@ -295,15 +270,9 @@ const ViewTrial = ({ user, id: propId }) => {
         ...prevTrial,
         status: `Zamknięta rozkazem ${orderNumber} <${orderLink}>`,
       }));
-      localStorage.setItem(
-        "trial",
-        JSON.stringify({
-          ...trial,
-          status: `Zamknięta rozkazem ${orderNumber} <${orderLink}>`,
-        })
-      );
     } catch (error) {
       console.error("Błąd podczas zamykania próby:", error);
+      return;
     }
     try {
       await axios.post(`/emails/`, {

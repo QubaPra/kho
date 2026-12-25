@@ -53,16 +53,14 @@ const UsersList = ({ currentUser }) => {
     setSortConfig({ key, direction });
   };
 
-  const handleRoleChange = async (index, newRole) => {
-    const user = data[index];
+  const handleRoleChange = async (userId, newRole) => {
     try {
-      await axios.patch(`/users/${user.id}/`, {
+      await axios.patch(`/users/${userId}/`, {
         role: newRole,
       });
-      const updatedData = data.map((user, i) =>
-        i === index ? { ...user, role: newRole } : user
+      setData((prev) =>
+        prev.map((u) => (u.id === userId ? { ...u, role: newRole } : u))
       );
-      setData(updatedData);
     } catch (error) {
       console.error("Error updating role:", error);
     }
@@ -236,9 +234,9 @@ const UsersList = ({ currentUser }) => {
                 <td className="p-3">{user.login}</td>
                 <td className="p-3 min-w-45 sm:min-w-fit">
                   <select
-                    id="role"
+                    id={`role-${user.id}`}
                     value={user.role}
-                    onChange={(e) => handleRoleChange(index, e.target.value)}
+                    onChange={(e) => handleRoleChange(user.id, e.target.value)}
                     className={`w-full ${BLOCKED_LOGINS.includes(user.login) ? "opacity-50" : ""}`}
                     style={BLOCKED_LOGINS.includes(user.login) ? { cursor: "not-allowed" } : {}}
                     disabled={currentUser && currentUser.id === user.id || BLOCKED_LOGINS.includes(user.login)}
