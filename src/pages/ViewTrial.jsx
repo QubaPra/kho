@@ -7,7 +7,7 @@ import { confirm } from "../components/ConfirmationModal";
 import { monthMap, formatStatus, getAgeSuffix, getLatestEndDate } from "../utils/formatters";
 import { FileText, ListCheck, UserX, Undo2, CheckCheck } from "lucide-react";
 
-const ViewTrial = ({ user, id: propId }) => {
+const ViewTrial = ({ user, id: propId, initialTrialData = null }) => {
   const { id: paramId } = useParams();
   const id = propId || paramId;
   const navigate = useNavigate();
@@ -17,33 +17,38 @@ const ViewTrial = ({ user, id: propId }) => {
   const [comments, setComments] = useState([]);
 
   useEffect(() => {
+    const applyTrialData = (trialData) => {
+      const formattedTasks = (trialData.tasks || []).map((task) => {
+        if (!task.end_date || !/^\d{2}-\d{4}$/.test(task.end_date)) {
+          return {
+            ...task,
+            end_date: "",
+          };
+        }
+        const [month, year] = task.end_date.split("-");
+        const monthName = Object.keys(monthMap).find(
+          (key) => monthMap[key] === month
+        );
+        return {
+          ...task,
+          end_date: `${monthName} ${year}`,
+        };
+      });
+
+      setTrial(trialData);
+      setTasks(formattedTasks);
+      setComments(trialData.comments || []);
+    };
+
+    if (initialTrialData && String(initialTrialData.id) === String(id)) {
+      applyTrialData(initialTrialData);
+      return;
+    }
+
     const fetchTrialData = async () => {
       try {
         const response = await axios.get(`/trials/${id}/`);
-        const trialData = response.data;
-
-        // Formatowanie dat zadań
-        const formattedTasks = trialData.tasks.map((task) => {
-          if (!task.end_date || !/^\d{2}-\d{4}$/.test(task.end_date)) {
-            return {
-              ...task,
-              end_date: "",
-            };
-          }
-          const [month, year] = task.end_date.split("-");
-          const monthName = Object.keys(monthMap).find(
-            (key) => monthMap[key] === month
-          );
-          const formattedEndDate = `${monthName} ${year}`;
-          return {
-            ...task,
-            end_date: formattedEndDate,
-          };
-        });
-
-        setTrial(trialData);
-        setTasks(formattedTasks);
-        setComments(trialData.comments);
+        applyTrialData(response.data);
       } catch (error) {
         console.error("Błąd podczas pobierania danych próby:", error);
       }
@@ -52,7 +57,7 @@ const ViewTrial = ({ user, id: propId }) => {
     if (id) {
       fetchTrialData();
     }
-  }, [id]);
+  }, [id, initialTrialData]);
 
   const handleLeaveTrial = async () => {
     const result = await confirm({
