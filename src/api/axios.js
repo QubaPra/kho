@@ -5,7 +5,7 @@ const baseURL =
   import.meta.env.VITE_API_URL ||
   (import.meta.env.DEV
     ? "http://localhost:8000/api/"
-    : "https://ekapitula.pythonanywhere.com/api/");
+    : "https://krowodrzazhr.eu.pythonanywhere.com/api/");
 
 const instance = axios.create({
   baseURL,
